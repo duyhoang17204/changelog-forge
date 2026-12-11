@@ -1,0 +1,33 @@
+name: Preview release notes
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Starting Git revision (excluded)
+        required: true
+        type: string
+      to:
+        description: Ending Git revision (included)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: notes
+        uses: ./
+        with:
+          from: ${{ inputs.from }}
+          to: ${{ inputs.to }}
+      - name: Show release notes
+        env:
+          RELEASE_NOTES: ${{ steps.notes.outputs.markdown }}
+        run: printf '%s' "$RELEASE_NOTES" >> "$GITHUB_STEP_SUMMARY"

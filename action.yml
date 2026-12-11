@@ -1,0 +1,15 @@
+name: Changelog Forge
+description: Preview Markdown release notes from two local Git revisions.
+inputs:
+  from:
+    description: Starting revision (excluded).
+    required: true
+  to:
+    description: Ending revision (included).
+    required: true
+outputs:
+  markdown:
+    description: Release notes in Markdown, including the final newline.
+runs:
+  using: node24
+  main: dist/action.js
