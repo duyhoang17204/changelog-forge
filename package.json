@@ -1,0 +1,31 @@
+{
+  "name": "changelog-forge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generate Markdown release notes from a Git commit range.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "changelog-forge": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "check:dist": "node scripts/build.mjs --check",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/commonmark": "0.27.10",
+    "@types/node": "22.20.7",
+    "commonmark": "0.31.2",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
